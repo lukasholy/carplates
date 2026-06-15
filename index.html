@@ -881,21 +881,6 @@
     border-bottom-color: #ffffff;
   }
 
-  /* ─── Scroll reveal ─────────────────────────── */
-  .reveal {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1);
-  }
-  .reveal.in {
-    opacity: 1;
-    transform: none;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .reveal { opacity: 1; transform: none; transition: none; }
-    * { animation: none !important; transition: none !important; }
-  }
 </style>
 </head>
 <body>
@@ -913,7 +898,7 @@
   <div class="wrap">
     <div class="hero-grid">
       <!-- Left column: all text content -->
-      <div class="reveal">
+      <div class="">
         <div class="hero-label">A design case study</div>
         <div class="hero-title-row">
           <div class="hero-icon-wrap">
@@ -940,15 +925,15 @@
 <!-- ─── 01 · Why ─────────────────────────── -->
 <section class="section">
   <div class="wrap">
-    <div class="section-num centered reveal">01</div>
-    <h2 class="section-title centered reveal">Origin Story</h2>
+    <div class="section-num centered">01</div>
+    <h2 class="section-title centered">Origin Story</h2>
 
-    <div class="why-body reveal">
+    <div class="why-body">
       <p>When me and my family noticed two twins of our car in the neighborhood - same brand, model, and color - our kid proposed a game: every time we saw another one, we would log its plate. I became the scorekeeper.</p>
       <p>The list lived in iOS Notes app at first. That worked for a while, but the better the game got, the worse the list became. We drive the same routes often, and after enough sightings I could no longer remember which plates were already in. Every new catch meant scrolling through a wall of similar-looking numbers before adding another one.</p>
       <p>What I needed was simple: a fast way to store each plate once, and an instant answer when we had already seen it. A small family game had turned into a real product problem.</p>
     </div>
-    <div class="img-reveal img-reveal--pt-64 reveal">
+    <div class="img-reveal img-reveal--pt-64">
       <img src="images/3d_mockup.jpg" alt="Three iPhones showing CarPlates in different color themes" class="img-reveal--mw-800">
     </div>
   </div>
@@ -959,10 +944,10 @@
 <!-- ─── 02 · Problem Statement ─────────────────────────── -->
 <section class="section">
   <div class="wrap">
-    <div class="section-num centered reveal">02</div>
-    <h2 class="section-title centered reveal">Problem Statement</h2>
+    <div class="section-num centered">02</div>
+    <h2 class="section-title centered">Problem Statement</h2>
 
-    <div class="why-body reveal">
+    <div class="why-body">
       <p>The iOS Notes app worked while the list was short. Around thirty entries, it started to break down. By fifty, it had become a wall of similar-looking numbers with no real structure. The problem was not storage as Notes could store the list. The problem was everything around the moment of entry.</p>
       <ul>
         <li>It could not tell me whether a plate was already logged. If I typed a duplicate, Notes accepted it like any other line.</li>
@@ -975,7 +960,7 @@
         <li>As a user, I need to know on the spot whether a plate is a duplicate, so I do not create duplicates in the list.</li>
       </ul>
     </div>
-    <div class="img-reveal img-reveal--pt-48 reveal">
+    <div class="img-reveal img-reveal--pt-48">
       <img src="images/plates_in_notes.jpg" alt="Plates in iOS Notes app" class="img-reveal--mw-700">
     </div>
   </div>
@@ -986,10 +971,10 @@
 <!-- ─── 03 · Constraints ─────────────────────────── -->
 <section class="section">
   <div class="wrap">
-    <div class="section-num reveal">03</div>
-    <h2 class="section-title reveal">Constraints</h2>
+    <div class="section-num">03</div>
+    <h2 class="section-title">Constraints</h2>
 
-    <div class="why-body reveal">
+    <div class="why-body">
       <p>There were no external constraints. No client, no deadline, no team, no imposed platform. It was a solo app for me and my family, so I could choose everything. I picked native iOS because I wanted to see whether I could vibe-code a native app.</p>
       <p>That freedom became the actual constraint. With nothing pushing back, the project could easily grow past the problem it was supposed to solve. So I gave it one rule: get to a working MVP before adding anything else.</p>
       <p>The MVP was intentionally small. Enter a plate and get an instant verdict: new or duplicate. That was it. I cut date stamping, even though I knew I wanted it, because it was not needed to prove the core interaction.</p>
@@ -1003,40 +988,40 @@
 <!-- ─── 04 · Design ─────────────────────────── -->
 <section class="section">
   <div class="wrap">
-    <div class="section-num reveal">04</div>
-    <h2 class="section-title reveal">Process</h2>
-    <div class="why-body reveal">
+    <div class="section-num">04</div>
+    <h2 class="section-title">Process</h2>
+    <div class="why-body">
       <p>The process moved in four steps: paper, wireframe, Figma, build. Each step added just enough detail to answer the next question.</p>
     </div>
-    <div class="section-subnum reveal">4.1</div>
+    <div class="section-subnum">4.1</div>
 
-    <div class="why-body reveal">
+    <div class="why-body">
       <p>Paper came first because it got the idea out of my head quickly. The first sketch was almost nothing: a button for adding a plate and a list of stored plates. That was enough to settle the basic hierarchy.</p>
     </div>
 
-    <div class="img-reveal img-reveal--pt-64 img-reveal--pb-64 reveal">
+    <div class="img-reveal img-reveal--pt-64 img-reveal--pb-64">
       <img src="images/design_paper.jpg" alt="Hand-drawn paper sketches" class="img-reveal--mw-500">
     </div>
 
-    <div class="section-subnum reveal">4.2</div>
+    <div class="section-subnum">4.2</div>
 
-    <div class="why-body reveal">
+    <div class="why-body">
       <p>The wireframe kept the same shape but made it more personal. I added the date, car photo, and car name, then checked proportions, tap targets, and placement while everything was still cheap to move. The structure held.</p>
     </div>
 
-    <div class="img-reveal img-reveal--pt-64 img-reveal--pb-64 reveal">
+    <div class="img-reveal img-reveal--pt-64 img-reveal--pb-64">
       <img src="images/design_low_fidelity.jpg" alt="Low-fidelity wireframes" class="img-reveal--mw-800">
     </div>
 
-    <div class="section-subnum reveal">4.3</div>
+    <div class="section-subnum">4.3</div>
 
-    <div class="why-body reveal">
+    <div class="why-body">
       <p>Figma turned the wireframe into a build-ready design. Components, spacing, type, colors, and states were defined there. The grey Škoda Superb Estate theme became the default version, and the color themes were added extra later.</p>
       <p>The biggest design change came from date stamping. The first row layout had a visible edit button on every row, but once the date was added, there was no room for both. The edit button was also not strong enough to deserve permanent space. I cut it and gave that space to the date.</p>
       <p>Editing moved behind a native iOS swipe action. Swipe a row to reveal edit and delete. Tap edit and the existing plate data opens in a modal. The interaction became cleaner, and the row kept the information it actually needed.</p>
     </div>
 
-    <div class="hifi-grid img-reveal--pt-64 img-reveal--pb-64 reveal">
+    <div class="hifi-grid img-reveal--pt-64 img-reveal--pb-64">
         <div class="hifi-item">
           <img src="images/design_high_fidelity_01.jpg" alt="Home screen with Škoda Superb Estate">
           <p class="hifi-caption">Home Screen</p>
@@ -1071,9 +1056,9 @@
         </div>
       </div>
 
-    <div class="section-subnum reveal">4.4</div>
+    <div class="section-subnum">4.4</div>
 
-    <div class="why-body reveal">
+    <div class="why-body">
       <p>The build was the final design step, not just production. I had not built a native iOS app before, so the work was iterative: get one thing working, add the next thing, fix what breaks. Figma stayed the source of truth, but the app only became real once the interactions had to survive in code.</p>
     </div>
   </div>
@@ -1084,14 +1069,14 @@
 <!-- ─── 05 · Theming ─────────────────────────── -->
 <section class="section">
   <div class="wrap">
-    <div class="section-num reveal">05</div>
-    <h2 class="section-title reveal">Color Themes</h2>
+    <div class="section-num">05</div>
+    <h2 class="section-title">Color Themes</h2>
 
-    <div class="why-body reveal">
+    <div class="why-body">
       <p>The base app is neutral on purpose. Color comes later as a personal layer: ten themes that can match the car, clash with it, or simply make the app feel more yours.</p>
     </div>
 
-    <div class="theme-grid reveal">
+    <div class="theme-grid">
       <figure class="theme-item">
         <img src="images/color_example_01_grey.jpg" alt="Grey theme — Škoda Superb Estate">
         <figcaption class="theme-name"><span class="theme-swatch" style="background:#6B6E70"></span>Grey</figcaption>
@@ -1141,10 +1126,10 @@
 <!-- ─── 06 · Key Decisions ─────────────────────────── -->
 <section class="section">
   <div class="wrap">
-    <div class="section-num reveal">06</div>
-    <h2 class="section-title reveal">Key Decisions</h2>
+    <div class="section-num">06</div>
+    <h2 class="section-title">Key Decisions</h2>
 
-    <div class="why-body reveal">
+    <div class="why-body">
       <p>Two decisions shaped the app: keep entry on the home screen, and treat the list row as the core component. Both came from the same need. Logging had to be fast, and the collection had to feel like the point of the game.</p>
       <p>The input field lives directly on the home screen. The alternative was an "Add Plate" button that opened a modal with the keyboard ready. On paper, both flows are similar: tap, type, confirm. In use, the modal adds a screen transition and a context switch every time you log a plate. That is too much friction for the app's most important action. The inline field is always there. Tap it, type the plate, hit Enter. No new screen, no extra state to dismiss. For something you may need to do before a car drives off, that small difference matters.</p>
       <p>The row became the app's main component because the whole product is a list of plates. Each row has to carry the plate number, date, and position in the collection. Everything else on the screen supports that.</p>
@@ -1152,7 +1137,7 @@
       <p>There are tradeoffs. The home screen is dense because the car photo, input field, and full list all live together. The list also does not scale for free. At fifty or sixty entries it is fine; at a few hundred it may need windowed loading. I did not design for that yet because I have not hit that problem yet.</p>
       <p>Editing is the other tradeoff. The visible edit button was removed so the date had room, and editing moved behind a swipe action. That is a native iOS pattern and the right fit for the row, but it is less discoverable. The fix is probably a one-time hint, not a visible button on every row.</p>
     </div>
-    <div class="img-gallery img-reveal--pt-64 reveal">
+    <div class="img-gallery img-reveal--pt-64">
       <img src="images/icon.jpg" alt="Key decisions icon overview" class="img-radius-32">
       <div class="img-gallery__rect"></div>
       <div class="img-gallery__rect"></div>
@@ -1166,10 +1151,10 @@
 <!-- ─── 07 · Specification ─────────────────────────── -->
 <section class="section">
   <div class="wrap">
-    <div class="section-num reveal">07</div>
-    <h2 class="section-title reveal">Design Specification</h2>
+    <div class="section-num">07</div>
+    <h2 class="section-title">Design Specification</h2>
 
-    <div class="why-body reveal">
+    <div class="why-body">
       <p>The app uses SF Pro throughout. It is the iOS system font, and that mattered because the app should feel native rather than branded. Hierarchy comes from weight, size, and opacity. The plate number is the heaviest element in the row because it is the thing you came to read. The date and position number sit back.</p>
       <p>The default design is greyscale. Black text, grey fills, and a neutral grey Škoda Superb Estate photo. The point was to make the base version feel like a clean skeleton first, with color added later as a personal layer.</p>
       <p>The row is the main component. Each one carries the position number, plate icon, plate number, calendar icon, and date. At rest, it is a clean read-only line. Swiped, it reveals edit and delete actions. Tap edit and the row data opens in a modal where the plate and date can be changed.</p>
@@ -1178,22 +1163,22 @@
     </div>
 
     <div class="spec-stack">
-      <div class="spec-block reveal">
+      <div class="spec-block">
         <div class="spec-block-label">Component · Stored Plate</div>
         <img src="images/design_spec_stored_plate.jpg" alt="Annotated stored plate row component showing typography, icon sizes, and colours">
       </div>
 
-      <div class="spec-block reveal">
+      <div class="spec-block">
         <div class="spec-block-label">Screen · Home (resting)</div>
         <img src="images/design_spec_home_01.jpg" alt="Annotated home screen showing colours, typography, corner radius, and icon sizes">
       </div>
 
-      <div class="spec-block reveal">
+      <div class="spec-block">
         <div class="spec-block-label">Screen · Home (swipe)</div>
         <img src="images/design_spec_home_02.jpg" alt="Annotated home screen with swipe actions, showing button sizes and spacing">
       </div>
 
-      <div class="spec-block reveal">
+      <div class="spec-block">
         <div class="spec-block-label">Screen · Settings</div>
         <img src="images/design_spec_settings_01.jpg" alt="Annotated settings screen with input fields, photo area, and colour picker specs">
       </div>
@@ -1206,17 +1191,17 @@
 <!-- ─── 08 · Outcomes ─────────────────────────── -->
 <section class="section">
   <div class="wrap">
-    <div class="section-num reveal">08</div>
-    <h2 class="section-title reveal">Outcomes</h2>
+    <div class="section-num">08</div>
+    <h2 class="section-title">Outcomes</h2>
 
-    <div class="why-body reveal">
+    <div class="why-body">
       <p>The app replaced the iOS Notes app. That is the simplest outcome and the one that matters most. I use it in the car, in the moment, when we spot another twin. Since the current version shipped, I have logged ten-plus new plates and updated the date on several existing ones. The old Notes list is no longer part of the game.</p>
       <p>The verdict moment works. Type a plate, hit Enter, and the app answers immediately: green for a new catch, red for a duplicate. It feels like winning or losing, which is exactly what the game needed. The continuous list works too. Before entering a new plate, you pass through the collection, and the size of it registers every time.</p>
       <p>The app is still fragile in one important way. Every plate lives on one phone. There is no backup, no export, and no sync. If the device is lost or wiped, the whole collection is gone. That is the biggest real weakness in the current version.</p>
       <p>Some limits are intentional. The app supports one car because that is what the game needs right now. It has no search because the main question is already answered by entering the plate. Editing is hidden behind a swipe, which costs some discoverability, but that is a row-level interaction issue, not a reason to redesign the screen.</p>
       <p>One technical outcome is clear: native iOS was slower to vibe-code than a web app would have been. The app works, but for a project this small, native cost more time than the product required.</p>
     </div>
-    <div class="img-reveal reveal">
+    <div class="img-reveal">
       <img src="images/hand.jpg" alt="Hand holding iPhone with CarPlates app" class="img-reveal--mw-400 img-radius-32">
     </div>
   </div>
@@ -1227,16 +1212,16 @@
 <!-- ─── 09 · Roadmap ─────────────────────────── -->
 <section class="section">
   <div class="wrap">
-    <div class="section-num reveal">09</div>
-    <h2 class="section-title reveal">Reflection & Roadmap</h2>
+    <div class="section-num">09</div>
+    <h2 class="section-title">Reflection & Roadmap</h2>
 
-    <div class="why-body reveal">
+    <div class="why-body">
       <p>The design was straightforward. The problem was clear, the solution was visible early, and the work was mostly execution. I do not see this project as a design breakthrough. It was a clean application of skills I already had.</p>
       <p>The experiment was the build. I had never vibe-coded a native iOS app before, and that was one of the main reasons to make it. Now I know what that feels like. It worked, but it was slower than I expected for something this small. I do not regret choosing native because I wanted that answer, but next time I would likely build a small personal tool for the web first.</p>
       <p>The main roadmap item is cloud storage. Right now the whole collection lives on one phone, which makes the app fragile. Moving plates to the cloud would solve the backup problem and make the app usable by the whole family, not just by whoever has the scorekeeper phone.</p>
       <p>Everything else should wait. The app earned its shape by staying small, and I would rather keep it that way until real use proves that something else is needed.</p>
     </div>
-    <div class="roadmap-grid img-reveal--pt-64 reveal">
+    <div class="roadmap-grid img-reveal--pt-64">
 
       <!-- MVP -->
       <div class="roadmap-card">
@@ -1297,27 +1282,13 @@
 <!-- ─── 07 · Technical footnote ─────────────────────────── -->
 <!-- ─── 07 · Closing ─────────────────────────── -->
 <section class="tech">
-  <div class="tech-closing reveal">
+  <div class="tech-closing">
 <div class="tech-closing-name">Lukas Holy</div>
     <p class="tech-closing-descriptor">Designer &amp; vibe coder.</p>
     <p class="tech-closing-date">Published June 2026</p>
     <a class="tech-closing-link" href="https://www.linkedin.com/in/lholy/" target="_blank" rel="noopener">LinkedIn ↗</a>
   </div>
 </section>
-
-<script>
-  // Scroll reveal
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in');
-        io.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
-
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-</script>
 
 </body>
 </html>
