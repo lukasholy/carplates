@@ -1,0 +1,35 @@
+# --- macOS / Finder ---
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+
+# --- Claude Code ---
+.claude/
+
+# --- Editors ---
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# --- Node / npm (harmless to keep even for static sites) ---
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# --- Env / secrets ---
+.env
+.env.local
+.env.*.local
+
+# --- Build output (uncomment if relevant to the project) ---
+# dist/
+# build/
+# .next/
+# out/
+
+# --- Windows (in case you ever touch a Windows machine) ---
+Thumbs.db
+ehthumbs.db
