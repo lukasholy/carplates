@@ -36,6 +36,7 @@
     --ink-muted: #767575;
     --line: #e8e6df;
     --accent: #c20003;
+    --red-200: #F5BCBC;
     --paper: #f3f1ea;
 
     --font-display: 'General Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -92,23 +93,58 @@
     padding-right: var(--pad-x);
   }
 
-  .rule {
+  .rule-hairline {
     max-width: var(--max-w);
     margin: 0 auto;
     padding-left: var(--pad-x);
     padding-right: var(--pad-x);
     box-sizing: border-box;
-    overflow: hidden;
     height: 1px;
-    background: transparent;
+    background: linear-gradient(to right, rgba(255,255,255,0) 0%, var(--red-200) 30%, var(--red-200) 70%, rgba(255,255,255,0) 100%);
   }
 
-  .rule::after {
-    content: '';
-    display: block;
+  .rule-divider {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding-left: var(--pad-x);
+    padding-right: var(--pad-x);
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .rule-divider__line {
+    flex: 1 1 auto;
     height: 1px;
-    background: var(--line);
-    width: 100%;
+  }
+
+  .rule-divider__line--start {
+    background: linear-gradient(to right, rgba(255,255,255,0) 0%, var(--red-200) 100%);
+  }
+
+  .rule-divider__line--end {
+    background: linear-gradient(to left, rgba(255,255,255,0) 0%, var(--red-200) 100%);
+  }
+
+  .rule-divider__badge {
+    flex: 0 0 auto;
+    width: 32px;
+    height: 32px;
+    padding: 8px;
+    box-sizing: content-box;
+    background: #fff;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 50%;
+  }
+
+  .rule-divider__badge img {
+    width: 32px;
+    height: 32px;
+    filter: invert(8%) sepia(96%) saturate(7496%) hue-rotate(1deg) brightness(90%) contrast(113%);
   }
 
   /* ─── Top strip ─────────────────────────── */
@@ -837,7 +873,7 @@
   .tech {
     background: var(--ink);
     color: #e8e6df;
-    padding: clamp(80px, 10vw, 128px) var(--pad-x);
+    padding: clamp(24px, 4vw, 64px);
   }
 
   .tech-closing {
@@ -847,7 +883,25 @@
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 24px;
+    gap: clamp(12px, 2vw, 24px);
+  }
+
+  .tech-closing-logo-wrap {
+    width: clamp(72px, 10vw, 100px);
+    height: clamp(72px, 10vw, 100px);
+    padding: 5px;
+    box-sizing: border-box;
+    background: #fff;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tech-closing-logo {
+    width: 100%;
+    height: 100%;
+    filter: brightness(0);
   }
 
 .tech-closing-name {
@@ -905,7 +959,7 @@
   <span>06/2026</span>
 </div>
 
-<div class="rule"></div>
+<div class="rule-hairline"></div>
 
 <!-- ─── Hero ─────────────────────────── -->
 <header class="hero">
@@ -934,7 +988,13 @@
   </div>
 </header>
 
-<div class="rule"></div>
+<div class="rule-divider">
+  <div class="rule-divider__line rule-divider__line--start"></div>
+  <div class="rule-divider__badge">
+    <img src="images/icon.svg" alt="">
+  </div>
+  <div class="rule-divider__line rule-divider__line--end"></div>
+</div>
 
 <!-- ─── 01 · Why ─────────────────────────── -->
 <section class="section">
@@ -953,7 +1013,13 @@
   </div>
 </section>
 
-<div class="rule"></div>
+<div class="rule-divider">
+  <div class="rule-divider__line rule-divider__line--start"></div>
+  <div class="rule-divider__badge">
+    <img src="images/icon.svg" alt="">
+  </div>
+  <div class="rule-divider__line rule-divider__line--end"></div>
+</div>
 
 <!-- ─── 02 · Problem Statement ─────────────────────────── -->
 <section class="section">
@@ -980,7 +1046,13 @@
   </div>
 </section>
 
-<div class="rule"></div>
+<div class="rule-divider">
+  <div class="rule-divider__line rule-divider__line--start"></div>
+  <div class="rule-divider__badge">
+    <img src="images/icon.svg" alt="">
+  </div>
+  <div class="rule-divider__line rule-divider__line--end"></div>
+</div>
 
 <!-- ─── 03 · Constraints ─────────────────────────── -->
 <section class="section">
@@ -997,7 +1069,13 @@
   </div>
 </section>
 
-<div class="rule"></div>
+<div class="rule-divider">
+  <div class="rule-divider__line rule-divider__line--start"></div>
+  <div class="rule-divider__badge">
+    <img src="images/icon.svg" alt="">
+  </div>
+  <div class="rule-divider__line rule-divider__line--end"></div>
+</div>
 
 <!-- ─── 04 · Design ─────────────────────────── -->
 <section class="section">
@@ -1078,7 +1156,13 @@
   </div>
 </section>
 
-<div class="rule"></div>
+<div class="rule-divider">
+  <div class="rule-divider__line rule-divider__line--start"></div>
+  <div class="rule-divider__badge">
+    <img src="images/icon.svg" alt="">
+  </div>
+  <div class="rule-divider__line rule-divider__line--end"></div>
+</div>
 
 <!-- ─── 05 · Theming ─────────────────────────── -->
 <section class="section">
@@ -1135,7 +1219,13 @@
   </div>
 </section>
 
-<div class="rule"></div>
+<div class="rule-divider">
+  <div class="rule-divider__line rule-divider__line--start"></div>
+  <div class="rule-divider__badge">
+    <img src="images/icon.svg" alt="">
+  </div>
+  <div class="rule-divider__line rule-divider__line--end"></div>
+</div>
 
 <!-- ─── 06 · Key Decisions ─────────────────────────── -->
 <section class="section">
@@ -1160,7 +1250,13 @@
   </div>
 </section>
 
-<div class="rule"></div>
+<div class="rule-divider">
+  <div class="rule-divider__line rule-divider__line--start"></div>
+  <div class="rule-divider__badge">
+    <img src="images/icon.svg" alt="">
+  </div>
+  <div class="rule-divider__line rule-divider__line--end"></div>
+</div>
 
 <!-- ─── 07 · Specification ─────────────────────────── -->
 <section class="section">
@@ -1200,7 +1296,13 @@
   </div>
 </section>
 
-<div class="rule"></div>
+<div class="rule-divider">
+  <div class="rule-divider__line rule-divider__line--start"></div>
+  <div class="rule-divider__badge">
+    <img src="images/icon.svg" alt="">
+  </div>
+  <div class="rule-divider__line rule-divider__line--end"></div>
+</div>
 
 <!-- ─── 08 · Outcomes ─────────────────────────── -->
 <section class="section">
@@ -1221,7 +1323,13 @@
   </div>
 </section>
 
-<div class="rule"></div>
+<div class="rule-divider">
+  <div class="rule-divider__line rule-divider__line--start"></div>
+  <div class="rule-divider__badge">
+    <img src="images/icon.svg" alt="">
+  </div>
+  <div class="rule-divider__line rule-divider__line--end"></div>
+</div>
 
 <!-- ─── 09 · Roadmap ─────────────────────────── -->
 <section class="section">
@@ -1291,13 +1399,14 @@
   </div>
 </section>
 
-<div class="rule"></div>
-
 <!-- ─── 07 · Technical footnote ─────────────────────────── -->
 <!-- ─── 07 · Closing ─────────────────────────── -->
 <section class="tech">
   <div class="tech-closing">
-<div class="tech-closing-name">Lukas Holy</div>
+    <div class="tech-closing-logo-wrap">
+      <img src="images/icon-lh.svg" alt="" class="tech-closing-logo">
+    </div>
+    <div class="tech-closing-name">Lukas Holy</div>
     <p class="tech-closing-descriptor">Designer &amp; vibe coder.</p>
     <p class="tech-closing-date">Published June 2026</p>
     <a class="tech-closing-link" href="https://www.linkedin.com/in/lholy/" target="_blank" rel="noopener">LinkedIn ↗</a>
