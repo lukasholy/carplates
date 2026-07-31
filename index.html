@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<title>CarPlates — A Design Case Study by Lukas Holy</title>
+<meta name="description" content="A design case study for CarPlates, an iOS license plate tracker. Paper sketches to shipped app, by Lukas Holy.">
+
+<!-- Open Graph / Social preview -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="CarPlates — A Design Case Study by Lukas Holy">
+<meta property="og:description" content="A license plate tracker app. Designed & vibe-coded by Lukas Holy.">
+<meta property="og:image" content="https://lh-carplates.netlify.app/images/3d_mockup.jpg">
+ 
+<!-- Twitter card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CarPlates — A Design Case Study by Lukas Holy">
+<meta name="twitter:description" content="A license plate tracker app. Designed & vibe-coded by Lukas Holy.">
+<meta name="twitter:image" content="https://lh-carplates.netlify.app/images/3d_mockup.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@300,400,500,600,700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #fafaf7;
+    --ink: #111111;
+    --ink-soft: #4a4a4a;
+    --ink-muted: #767575;
+    --line: #e8e6df;
+    --accent: #c20003;
+    --paper: #f3f1ea;
+
+    --font-display: 'General Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: 'General Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    --max-w: 1280px;
+    --pad-x: clamp(20px, 5vw, 80px);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--ink);
+    background: #ffffff;
+    font-variation-settings: 'opsz' 18;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  img { max-width: 100%; height: auto; display: block; }
+  .img-centered {
+    padding-left: var(--pad-x);
+    padding-right: var(--pad-x);
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+  }
+  .img-centered img { max-width: 100%; }
+
+
+  a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+    transition: color .2s ease, border-color .2s ease;
+  }
+  a:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* ─── Layout helpers ─────────────────────────── */
+  .wrap {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding-left: var(--pad-x);
+    padding-right: var(--pad-x);
+  }
+
+  .rule {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding-left: var(--pad-x);
+    padding-right: var(--pad-x);
+    box-sizing: border-box;
+    overflow: hidden;
+    height: 1px;
+    background: transparent;
+  }
+
+  .rule::after {
+    content: '';
+    display: block;
+    height: 1px;
+    background: var(--line);
+    width: 100%;
+  }
+
+  /* ─── Top strip ─────────────────────────── */
+  .topstrip {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 24px var(--pad-x);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: clamp(12px, 1.4vw, 16px);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #767575;
+  }
+  .topstrip .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--accent);
+    display: inline-block;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+
+  /* ─── Hero ─────────────────────────── */
+  .hero {
+    padding: clamp(64px, 10vw, 128px) 0;
+    position: relative;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    align-items: center;
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-label {
+    font-family: var(--font-mono);
+    font-size: clamp(12px, 1.4vw, 16px);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #767575;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    max-width: 760px;
+  }
+  .hero-label::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .hero-title-row {
+    display: flex;
+    align-items: center;
+    gap: clamp(12px, 2vw, 24px);
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(56px, 10vw, 140px);
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    font-variation-settings: 'opsz' 72;
+  }
+
+  .hero h1 .accent {
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(20px, 2.2vw, 28px);
+    line-height: 1.4;
+    color: var(--ink);
+    max-width: 760px;
+    margin-bottom: 32px;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px 56px;
+    font-family: var(--font-mono);
+    font-size: clamp(12px, 1.4vw, 16px);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    max-width: 760px;
+  }
+  .hero-meta div strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(12px, 1.4vw, 16px);
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--ink);
+    margin-top: 6px;
+  }
+
+  @media (max-width: 680px) {
+    .hero-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px 24px;
+      max-width: 760px;
+    }
+  }
+
+  .hero-icon-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .hero-icon {
+    width: clamp(56px, 10vw, 140px);
+    height: clamp(56px, 10vw, 140px);
+    aspect-ratio: 1;
+    border-radius: 22%;
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow:
+      0 1px 2px rgba(0,0,0,0.04),
+      0 30px 60px -20px rgba(0,0,0,0.25),
+      0 50px 100px -30px rgba(0,0,0,0.15);
+    transform: rotate(-4deg);
+    transition: transform .6s cubic-bezier(.2,.8,.2,1);
+  }
+  .hero-icon:hover { transform: rotate(-2deg) scale(1.02); }
+
+  @media (max-width: 449px) {
+    .hero-icon {
+      transform: rotate(0deg);
+    }
+    .hero-icon:hover {
+      transform: scale(1.02);
+    }
+  }
+
+  .hero-icon img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* ─── Section headers ─────────────────────────── */
+  .section {
+    padding: clamp(64px, 10vw, 128px) 0;
+  }
+
+  .section-head {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-bottom: clamp(60px, 8vw, 100px);
+  }
+
+  @media (min-width: 900px) {
+    .section-head {
+      grid-template-columns: 200px 1fr;
+      gap: 80px;
+      align-items: baseline;
+    }
+  }
+
+  .section-num {
+    font-family: var(--font-mono);
+    font-size: clamp(13px, 2.2vw, 24px);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 24px;
+  }
+  .section-num::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .section-subnum {
+    font-family: var(--font-mono);
+    font-size: clamp(12px, 1.6vw, 18px);
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: clamp(16px, 2.5vw, 24px);
+    margin-top: clamp(28px, 5vw, 48px);
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .section-subnum::before {
+    content: '';
+    width: 15px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(32px, 5vw, 50px);
+    line-height: 1;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    font-variation-settings: 'opsz' 72;
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 24px;
+  }
+  .section-title em {
+    font-style: italic;
+    font-weight: 400;
+  }
+
+.section-lead {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(20px, 2.3vw, 26px);
+    line-height: 1.45;
+    color: var(--ink-soft);
+    max-width: 720px;
+    margin-top: 24px;
+  }
+
+  /* ─── Why section ─────────────────────────── */
+  .why-body {
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 0;
+  }
+
+  .why-body p {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(14px, 1.8vw, 18px);
+    line-height: 1.3;
+    color: var(--ink);
+    margin-bottom: 24px;
+    text-align: justify;
+  }
+
+  .why-body p:last-child {
+    margin-bottom: 0;
+  }
+
+  .why-body ul {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(14px, 1.8vw, 18px);
+    line-height: 1.3;
+    color: var(--ink);
+    margin-bottom: 24px;
+    padding-left: 0;
+    list-style: none;
+  }
+
+  .why-body ul:last-child {
+    margin-bottom: 0px;
+  }
+
+  .why-body ul li {
+    margin-bottom: 12px;
+    position: relative;
+    padding-left: 24px;
+  }
+
+  .why-body ul li::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 0.55em;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .why-body ul li:last-child {
+    margin-bottom: 0;
+  }
+
+  .img-reveal {
+    display: flex;
+    justify-content: center;
+    padding-top: 64px;
+    /* margin-bottom: clamp(32px, 5vw, 64px); */
+  }
+
+  .img-reveal--pt-48 { padding-top: clamp(24px, 4vw, 48px); }
+  .img-reveal--pt-64 { padding-top: clamp(32px, 5vw, 64px); }
+  .img-reveal--pb-48 { padding-bottom: clamp(24px, 4vw, 48px); }
+  .img-reveal--pb-64 { padding-bottom: clamp(32px, 5vw, 64px); }
+
+  .img-reveal img {
+    width: 100%;
+    /*max-width: 800px;*/
+  }
+
+  .img-reveal--mw-800 { max-width: 800px; }
+  .img-reveal--mw-700 { max-width: 700px; }
+  .img-reveal--mw-500 { max-width: 500px; }
+  .img-reveal--mw-400 { max-width: 400px; }
+
+  .img-radius-32 { border-radius: clamp(16px, 3vw, 32px); }
+
+  .img-gallery {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .img-gallery img {
+    width: 100%;
+    max-width: 368px;
+  }
+
+  .img-gallery__rect {
+    display: none;
+    background: #F0EFEB;
+    border-radius: clamp(16px, 3vw, 32px);
+  }
+
+  @media (max-width: 949px) {
+    .img-gallery img {
+      max-width: none;
+      min-width: 0;
+      flex: 1 1 0;
+      width: 0;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .img-gallery {
+      display: grid;
+      grid-template-columns: 30fr 70fr;
+      grid-template-rows: auto auto;
+      gap: 16px;
+    }
+    .img-gallery img:first-child {
+      grid-column: 1;
+      grid-row: 1;
+      width: 100%;
+      max-width: none;
+    }
+    .img-gallery img:last-child {
+      grid-column: 2;
+      grid-row: 2;
+      width: 100%;
+      max-width: none;
+    }
+    .img-gallery__rect {
+      display: block;
+    }
+    .img-gallery__rect:first-of-type {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .img-gallery__rect:last-of-type {
+      grid-column: 1;
+      grid-row: 2;
+    }
+  }
+
+  .why-body p em { font-style: italic; }
+  .why-body p.italic { font-style: italic; }
+
+  .section-num.centered {
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .section-title.centered {
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* ─── Evolution stages ─────────────────────────── */
+  .stage {
+    padding: clamp(60px, 8vw, 100px) 0;
+    border-top: 1px solid var(--line);
+  }
+  .stage:first-of-type { border-top: none; padding-top: 0; }
+
+  .stage-head {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-bottom: 60px;
+  }
+  @media (min-width: 900px) {
+    .stage-head {
+      grid-template-columns: 200px 1fr;
+      gap: 80px;
+      align-items: baseline;
+    }
+  }
+
+  .stage-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .stage-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-style: italic;
+    font-size: clamp(32px, 4.5vw, 52px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .stage-desc {
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    max-width: 560px;
+    margin-top: 16px;
+  }
+
+  .stage-img {
+    background: var(--paper);
+    border-radius: 8px;
+    padding: clamp(24px, 4vw, 56px);
+    overflow: hidden;
+  }
+  .stage-img img { width: 100%; margin: 0 auto; }
+
+  /* Hi-fi showcase: 3D mockup hero */
+  .mockup-hero {
+    margin-top: 40px;
+    background: linear-gradient(180deg, #f5f3ed 0%, var(--bg) 100%);
+    border-radius: 8px;
+    padding: clamp(40px, 6vw, 80px) clamp(20px, 4vw, 60px);
+  }
+  .mockup-hero img {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .hifi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(24px, 3vw, 48px);
+    /*margin-top: clamp(32px, 5vw, 64px);*/
+  }
+  @media (min-width: 700px) {
+    .hifi-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  .hifi-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .hifi-item img {
+    width: 100%;
+    max-width: 320px;
+  }
+  .hifi-caption {
+    margin-top: 20px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    text-align: center;
+  }
+
+  /* ─── Theming showcase ─────────────────────────── */
+  .theme-intro {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(20px, 2.2vw, 26px);
+    line-height: 1.45;
+    color: var(--ink-soft);
+    max-width: 720px;
+    margin-bottom: 80px;
+  }
+  @media (min-width: 900px) {
+    .theme-intro { margin-left: 280px; }
+  }
+
+  .theme-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(20px, 2.5vw, 40px);
+    margin-top: clamp(32px, 5vw, 64px);
+  }
+  @media (min-width: 700px) {
+    .theme-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (min-width: 1000px) {
+    .theme-grid { grid-template-columns: repeat(5, 1fr); }
+  }
+
+  .theme-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    transition: transform .4s cubic-bezier(.2,.8,.2,1);
+  }
+  .theme-item:hover { transform: translateY(-6px); }
+  .theme-item img { width: 100%; }
+
+  .theme-name {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .theme-swatch {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    display: inline-block;
+  }
+
+  /* ─── Design spec ─────────────────────────── */
+  .spec-intro {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(20px, 2.2vw, 26px);
+    line-height: 1.45;
+    color: var(--ink-soft);
+    max-width: 720px;
+    margin-bottom: 80px;
+  }
+  @media (min-width: 900px) {
+    .spec-intro { margin-left: 280px; }
+  }
+
+  .spec-stack {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(40px, 5vw, 64px);
+    margin-top: clamp(32px, 5vw, 64px);
+  }
+
+  .spec-block {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 24px;
+    overflow: hidden;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .spec-block-label {
+    font-family: var(--font-mono);
+    font-size: clamp(12px, 1.4vw, 16px);
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #767575;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .spec-block-label::before {
+    content: '';
+    width: 15px;
+    height: 1px;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+  .spec-block img {
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+
+  /* ─── Roadmap ─────────────────────────── */
+  .roadmap-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  @media (min-width: 600px) {
+    .roadmap-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .roadmap-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .roadmap-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .roadmap-card--current {
+    border-color: var(--accent);
+  }
+
+  .roadmap-card--planned {
+    border-color: var(--ink-muted);
+  }
+
+  .roadmap-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .roadmap-version {
+    font-family: var(--font-mono);
+    font-size: clamp(13px, 1.2vw, 15px);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+    text-transform: uppercase;
+  }
+
+  .roadmap-badge {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 8px;
+    border-radius: 4px;
+  }
+
+  .roadmap-badge--current {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .roadmap-badge--planned {
+    background: transparent;
+    border: 1px solid #767575;
+    color: #767575;
+  }
+
+  .roadmap-features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .roadmap-features li {
+    font-family: var(--font-display);
+    font-size: clamp(14px, 1.3vw, 18px);
+    font-weight: 400;
+    color: #111111;
+    line-height: 1.3;
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .roadmap-features li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--ink-muted);
+    font-size: 11px;
+    top: 3px;
+  }
+
+  .roadmap-note {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+
+  /* ─── Technical footnote ─────────────────────────── */
+  .tech {
+    background: var(--ink);
+    color: #e8e6df;
+    padding: clamp(80px, 10vw, 128px) var(--pad-x);
+  }
+
+  .tech-closing {
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 24px;
+  }
+
+.tech-closing-name {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(48px, 8vw, 100px);
+    letter-spacing: -0.02em;
+    color: #fafaf7;
+    line-height: 1;
+  }
+
+  .tech-closing-descriptor {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(22px, 2.4vw, 28px);
+    color: #767575;
+    line-height: 1.4;
+  }
+
+  .tech-closing-date {
+    font-family: var(--font-mono);
+    font-weight: 300;
+    font-size: clamp(12px, 1.4vw, 16px);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #ffffff;
+  }
+
+  .tech-closing-link {
+    font-family: var(--font-mono);
+    font-weight: 300;
+    font-size: clamp(12px, 1.4vw, 16px);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #ffffff;
+    border-bottom: 1px solid #4a4a4a;
+    padding-bottom: 2px;
+    text-decoration: none;
+    transition: color .2s ease, border-color .2s ease;
+  }
+
+  .tech-closing-link:hover {
+    color: #ffffff;
+    border-bottom-color: #ffffff;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ─── Top strip ─────────────────────────── -->
+<div class="topstrip">
+  <span><span class="dot"></span>car plates</span>
+  <span>06/2026</span>
+</div>
+
+<div class="rule"></div>
+
+<!-- ─── Hero ─────────────────────────── -->
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <!-- Left column: all text content -->
+      <div class="">
+        <div class="hero-label">A design case study</div>
+        <div class="hero-title-row">
+          <div class="hero-icon-wrap">
+            <div class="hero-icon">
+              <img src="images/icon.jpg" alt="CarPlates app icon">
+            </div>
+          </div>
+          <h1>Car <span class="accent">Plates</span></h1>
+        </div>
+        <p class="hero-sub">A plate tracker for every twin of your own car.</p>
+        <div class="hero-meta">
+          <div>Created by<strong>Lukas Holy</strong></div>
+          <div>Designed in<strong>Figma</strong></div>
+          <div>Developed with<strong>Claude Code</strong></div>
+          <div>Build for<strong>iOS 26+</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="rule"></div>
+
+<!-- ─── 01 · Why ─────────────────────────── -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-num centered">01</div>
+    <h2 class="section-title centered">Origin Story</h2>
+
+    <div class="why-body">
+      <p>When me and my family noticed two twins of our car in the neighborhood - same brand, model, and color - our kid proposed a game: every time we saw another one, we would log its plate. I became the scorekeeper.</p>
+      <p>The list lived in iOS Notes app at first. That worked for a while, but the better the game got, the worse the list became. We drive the same routes often, and after enough sightings I could no longer remember which plates were already in. Every new catch meant scrolling through a wall of similar-looking numbers before adding another one.</p>
+      <p>What I needed was simple: a fast way to store each plate once, and an instant answer when we had already seen it. A small family game had turned into a real product problem.</p>
+    </div>
+    <div class="img-reveal img-reveal--pt-64">
+      <img src="images/3d_mockup.jpg" alt="Three iPhones showing CarPlates in different color themes" class="img-reveal--mw-800">
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ─── 02 · Problem Statement ─────────────────────────── -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-num centered">02</div>
+    <h2 class="section-title centered">Problem Statement</h2>
+
+    <div class="why-body">
+      <p>The iOS Notes app worked while the list was short. Around thirty entries, it started to break down. By fifty, it had become a wall of similar-looking numbers with no real structure. The problem was not storage as Notes could store the list. The problem was everything around the moment of entry.</p>
+      <ul>
+        <li>It could not tell me whether a plate was already logged. If I typed a duplicate, Notes accepted it like any other line.</li>
+        <li>It could not check fast enough. Search worked, but it added taps, and scanning the list by eye was too slow when the car might drive off.</li>
+        <li>It could not keep the data clean. Plate and date were just text, so nothing enforced a format or connected a plate to the moment it was caught.</li>
+      </ul>
+      <p>The app needed to answer one question instantly: is this plate new, or do we already have it?</p>
+      <ul>
+        <li>As a user, I need to log and store a car plate fast, so it is saved before I forget it.</li>
+        <li>As a user, I need to know on the spot whether a plate is a duplicate, so I do not create duplicates in the list.</li>
+      </ul>
+    </div>
+    <div class="img-reveal img-reveal--pt-48">
+      <img src="images/plates_in_notes.jpg" alt="Plates in iOS Notes app" class="img-reveal--mw-700">
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ─── 03 · Constraints ─────────────────────────── -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-num">03</div>
+    <h2 class="section-title">Constraints</h2>
+
+    <div class="why-body">
+      <p>There were no external constraints. No client, no deadline, no team, no imposed platform. It was a solo app for me and my family, so I could choose everything. I picked native iOS because I wanted to see whether I could vibe-code a native app.</p>
+      <p>That freedom became the actual constraint. With nothing pushing back, the project could easily grow past the problem it was supposed to solve. So I gave it one rule: get to a working MVP before adding anything else.</p>
+      <p>The MVP was intentionally small. Enter a plate and get an instant verdict: new or duplicate. That was it. I cut date stamping, even though I knew I wanted it, because it was not needed to prove the core interaction.</p>
+      <p>Once the core worked in real use, I let the app open up. Date stamping came first. Then came the parts that made it feel more personal: car name, car photo, settings, and color themes. That second phase was less about discipline and more about play, but only after the main thing already worked.</p>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ─── 04 · Design ─────────────────────────── -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-num">04</div>
+    <h2 class="section-title">Process</h2>
+    <div class="why-body">
+      <p>The process moved in four steps: paper, wireframe, Figma, build. Each step added just enough detail to answer the next question.</p>
+    </div>
+    <div class="section-subnum">4.1 Paper</div>
+
+    <div class="why-body">
+      <p>Paper came first because it got the idea out of my head quickly. The first sketch was almost nothing: a button for adding a plate and a list of stored plates. That was enough to settle the basic hierarchy.</p>
+    </div>
+
+    <div class="img-reveal img-reveal--pt-64 img-reveal--pb-64">
+      <img src="images/design_paper.jpg" alt="Hand-drawn paper sketches" class="img-reveal--mw-500">
+    </div>
+
+    <div class="section-subnum">4.2 Low Fidelity</div>
+
+    <div class="why-body">
+      <p>The wireframe kept the same shape but made it more personal. I added the date, car photo, and car name, then checked proportions, tap targets, and placement while everything was still cheap to move. The structure held.</p>
+    </div>
+
+    <div class="img-reveal img-reveal--pt-64 img-reveal--pb-64">
+      <img src="images/design_low_fidelity.jpg" alt="Low-fidelity wireframes" class="img-reveal--mw-800">
+    </div>
+
+    <div class="section-subnum">4.3 High Fidelity</div>
+
+    <div class="why-body">
+      <p>Figma turned the wireframe into a build-ready design. Components, spacing, type, colors, and states were defined there. The grey Škoda Superb Estate theme became the default version, and the color themes were added extra later.</p>
+      <p>The biggest design change came from date stamping. The first row layout had a visible edit button on every row, but once the date was added, there was no room for both. The edit button was also not strong enough to deserve permanent space. I cut it and gave that space to the date.</p>
+      <p>Editing moved behind a native iOS swipe action. Swipe a row to reveal edit and delete. Tap edit and the existing plate data opens in a modal. The interaction became cleaner, and the row kept the information it actually needed.</p>
+    </div>
+
+    <div class="hifi-grid img-reveal--pt-64 img-reveal--pb-64">
+        <div class="hifi-item">
+          <img src="images/design_high_fidelity_01.jpg" alt="Home screen with Škoda Superb Estate">
+          <p class="hifi-caption">Home Screen</p>
+        </div>
+        <div class="hifi-item">
+          <img src="images/design_high_fidelity_02.jpg" alt="Home screen with edit and delete swipe actions revealed">
+          <p class="hifi-caption">Swipeable Plate</p>
+        </div>
+        <div class="hifi-item">
+          <img src="images/design_high_fidelity_03.jpg" alt="Edit plate sheet in its collapsed state">
+          <p class="hifi-caption">Edit Plate</p>
+        </div>
+        <div class="hifi-item">
+          <img src="images/design_high_fidelity_04.jpg" alt="Edit plate sheet expanded with date picker">
+          <p class="hifi-caption">Edit Plate Date</p>
+        </div>
+        <div class="hifi-item">
+          <img src="images/design_high_fidelity_05.jpg" alt="Settings screen with car name, photo, and colour picker">
+          <p class="hifi-caption">Plate Added</p>
+        </div>
+        <div class="hifi-item">
+          <img src="images/design_high_fidelity_06.jpg" alt="High fidelity screen 06">
+          <p class="hifi-caption">Duplicate Detected</p>
+        </div>
+        <div class="hifi-item">
+          <img src="images/design_high_fidelity_07.jpg" alt="High fidelity screen 07">
+          <p class="hifi-caption">Date Updated</p>
+        </div>
+        <div class="hifi-item">
+          <img src="images/design_high_fidelity_08.jpg" alt="High fidelity screen 08">
+          <p class="hifi-caption">Settings Screen</p>
+        </div>
+      </div>
+
+    <div class="section-subnum">4.4 Build</div>
+
+    <div class="why-body">
+      <p>The build was the final design step, not just production. I had not built a native iOS app before, so the work was iterative: get one thing working, add the next thing, fix what breaks. Figma stayed the source of truth, but the app only became real once the interactions had to survive in code.</p>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ─── 05 · Theming ─────────────────────────── -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-num">05</div>
+    <h2 class="section-title">Color Themes</h2>
+
+    <div class="why-body">
+      <p>The base app is neutral on purpose. Color comes later as a personal layer: ten themes that can match the car, clash with it, or simply make the app feel more yours.</p>
+    </div>
+
+    <div class="theme-grid">
+      <figure class="theme-item">
+        <img src="images/color_example_01_grey.jpg" alt="Grey theme — Škoda Superb Estate">
+        <figcaption class="theme-name"><span class="theme-swatch" style="background:#6B6E70"></span>Grey</figcaption>
+      </figure>
+      <figure class="theme-item">
+        <img src="images/color_example_02_orange.jpg" alt="Orange theme — Peugeot 2008">
+        <figcaption class="theme-name"><span class="theme-swatch" style="background:#FF6100"></span>Orange</figcaption>
+      </figure>
+      <figure class="theme-item">
+        <img src="images/color_example_03_red.jpg" alt="Red theme — Škoda Octavia RS">
+        <figcaption class="theme-name"><span class="theme-swatch" style="background:#C20003"></span>Red</figcaption>
+      </figure>
+      <figure class="theme-item">
+        <img src="images/color_example_04_blue.jpg" alt="Blue theme — Hyundai i30">
+        <figcaption class="theme-name"><span class="theme-swatch" style="background:#3973CF"></span>Blue</figcaption>
+      </figure>
+      <figure class="theme-item">
+        <img src="images/color_example_05_green.jpg" alt="Green theme — Kia Ceed">
+        <figcaption class="theme-name"><span class="theme-swatch" style="background:#00C40D"></span>Green</figcaption>
+      </figure>
+      <figure class="theme-item">
+        <img src="images/color_example_06_brown.jpg" alt="Brown theme — Toyota Corolla">
+        <figcaption class="theme-name"><span class="theme-swatch" style="background:#BD6524"></span>Brown</figcaption>
+      </figure>
+      <figure class="theme-item">
+        <img src="images/color_example_07_yellow.jpg" alt="Yellow theme — Dacia Duster">
+        <figcaption class="theme-name"><span class="theme-swatch" style="background:#F2C500"></span>Yellow</figcaption>
+      </figure>
+      <figure class="theme-item">
+        <img src="images/color_example_08_silver.jpg" alt="Silver theme — Volkswagen Golf">
+        <figcaption class="theme-name"><span class="theme-swatch" style="background:#C0C0C0"></span>Silver</figcaption>
+      </figure>
+      <figure class="theme-item">
+        <img src="images/color_example_09_white.jpg" alt="White theme — Ford Focus">
+        <figcaption class="theme-name"><span class="theme-swatch" style="background:#FFFFFF; border-color:#c0c0c0"></span>White</figcaption>
+      </figure>
+      <figure class="theme-item">
+        <img src="images/color_example_10_black.jpg" alt="Black theme — BMW X5">
+        <figcaption class="theme-name"><span class="theme-swatch" style="background:#000000"></span>Black</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ─── 06 · Key Decisions ─────────────────────────── -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-num">06</div>
+    <h2 class="section-title">Key Decisions</h2>
+
+    <div class="why-body">
+      <p>Two decisions shaped the app: keep entry on the home screen, and treat the list row as the core component. Both came from the same need. Logging had to be fast, and the collection had to feel like the point of the game.</p>
+      <p>The input field lives directly on the home screen. The alternative was an "Add Plate" button that opened a modal with the keyboard ready. On paper, both flows are similar: tap, type, confirm. In use, the modal adds a screen transition and a context switch every time you log a plate. That is too much friction for the app's most important action. The inline field is always there. Tap it, type the plate, hit Enter. No new screen, no extra state to dismiss. For something you may need to do before a car drives off, that small difference matters.</p>
+      <p>The row became the app's main component because the whole product is a list of plates. Each row has to carry the plate number, date, and position in the collection. Everything else on the screen supports that.</p>
+      <p>I kept the list as one continuous scroll. No pagination, no grouping, no archive. I kept it that way because the length of the list makes you actually feel the score. Splitting it into pages would make the collection feel filed away. A single scroll lets you feel how many twins we have caught.</p>
+      <p>There are tradeoffs. The home screen is dense because the car photo, input field, and full list all live together. The list also does not scale for free. At fifty or sixty entries it is fine; at a few hundred it may need windowed loading. I did not design for that yet because I have not hit that problem yet.</p>
+      <p>Editing is the other tradeoff. The visible edit button was removed so the date had room, and editing moved behind a swipe action. That is a native iOS pattern and the right fit for the row, but it is less discoverable. The fix is probably a one-time hint, not a visible button on every row.</p>
+    </div>
+    <div class="img-gallery img-reveal--pt-64">
+      <img src="images/icon.jpg" alt="Key decisions icon overview" class="img-radius-32">
+      <div class="img-gallery__rect"></div>
+      <div class="img-gallery__rect"></div>
+      <img src="images/screen_with_icons.jpg" alt="CarPlates app screen with icons" class="img-radius-32">
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ─── 07 · Specification ─────────────────────────── -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-num">07</div>
+    <h2 class="section-title">Design Specification</h2>
+
+    <div class="why-body">
+      <p>The app uses SF Pro throughout. It is the iOS system font, and that mattered because the app should feel native rather than branded. Hierarchy comes from weight, size, and opacity. The plate number is the heaviest element in the row because it is the thing you came to read. The date and position number sit back.</p>
+      <p>The default design is greyscale. Black text, grey fills, and a neutral grey Škoda Superb Estate photo. The point was to make the base version feel like a clean skeleton first, with color added later as a personal layer.</p>
+      <p>The row is the main component. Each one carries the position number, plate icon, plate number, calendar icon, and date. At rest, it is a clean read-only line. Swiped, it reveals edit and delete actions. Tap edit and the row data opens in a modal where the plate and date can be changed.</p>
+      <p>Themes are manual and separate from the car photo. Settings has ten color options: grey, orange, red, blue, green, brown, yellow, silver, white, and black. Picking one changes the background, header, and accents. I could have tied the theme to the uploaded car photo, but I did not want correctness to decide the look. A black car can use the white theme. A grey car can use orange. The theme is there for expression.</p>
+      <p>Feedback is intentionally small. When a plate is confirmed, the app gives one of three responses: green for a new catch, red for a duplicate, and blue when an existing plate's date is updated. That is the whole state model for now, and it is enough for the current app.</p>
+    </div>
+
+    <div class="spec-stack">
+      <div class="spec-block">
+        <div class="spec-block-label">Component · Stored Plate</div>
+        <img src="images/design_spec_stored_plate.jpg" alt="Annotated stored plate row component showing typography, icon sizes, and colours">
+      </div>
+
+      <div class="spec-block">
+        <div class="spec-block-label">Screen · Home (resting)</div>
+        <img src="images/design_spec_home_01.jpg" alt="Annotated home screen showing colours, typography, corner radius, and icon sizes">
+      </div>
+
+      <div class="spec-block">
+        <div class="spec-block-label">Screen · Home (swipe)</div>
+        <img src="images/design_spec_home_02.jpg" alt="Annotated home screen with swipe actions, showing button sizes and spacing">
+      </div>
+
+      <div class="spec-block">
+        <div class="spec-block-label">Screen · Settings</div>
+        <img src="images/design_spec_settings_01.jpg" alt="Annotated settings screen with input fields, photo area, and colour picker specs">
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ─── 08 · Outcomes ─────────────────────────── -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-num">08</div>
+    <h2 class="section-title">Outcomes</h2>
+
+    <div class="why-body">
+      <p>The app replaced the iOS Notes app. That is the simplest outcome and the one that matters most. I use it in the car, in the moment, when we spot another twin. Since the current version shipped, I have logged ten-plus new plates and updated the date on several existing ones. The old Notes list is no longer part of the game.</p>
+      <p>The verdict moment works. Type a plate, hit Enter, and the app answers immediately: green for a new catch, red for a duplicate. It feels like winning or losing, which is exactly what the game needed. The continuous list works too. Before entering a new plate, you pass through the collection, and the size of it registers every time.</p>
+      <p>The app is still fragile in one important way. Every plate lives on one phone. There is no backup, no export, and no sync. If the device is lost or wiped, the whole collection is gone. That is the biggest real weakness in the current version.</p>
+      <p>Some limits are intentional. The app supports one car because that is what the game needs right now. It has no search because the main question is already answered by entering the plate. Editing is hidden behind a swipe, which costs some discoverability, but that is a row-level interaction issue, not a reason to redesign the screen.</p>
+      <p>One technical outcome is clear: native iOS was slower to vibe-code than a web app would have been. The app works, but for a project this small, native cost more time than the product required.</p>
+    </div>
+    <div class="img-reveal">
+      <img src="images/hand.jpg" alt="Hand holding iPhone with CarPlates app" class="img-reveal--mw-400 img-radius-32">
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ─── 09 · Roadmap ─────────────────────────── -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-num">09</div>
+    <h2 class="section-title">Reflection & Roadmap</h2>
+
+    <div class="why-body">
+      <p>The design was straightforward. The problem was clear, the solution was visible early, and the work was mostly execution. I do not see this project as a design breakthrough. It was a clean application of skills I already had.</p>
+      <p>The experiment was the build. I had never vibe-coded a native iOS app before, and that was one of the main reasons to make it. Now I know what that feels like. It worked, but it was slower than I expected for something this small. I do not regret choosing native because I wanted that answer, but next time I would likely build a small personal tool for the web first.</p>
+      <p>The main roadmap item is cloud storage. Right now the whole collection lives on one phone, which makes the app fragile. Moving plates to the cloud would solve the backup problem and make the app usable by the whole family, not just by whoever has the scorekeeper phone.</p>
+      <p>Everything else should wait. The app earned its shape by staying small, and I would rather keep it that way until real use proves that something else is needed.</p>
+    </div>
+    <div class="roadmap-grid img-reveal--pt-64">
+
+      <!-- MVP -->
+      <div class="roadmap-card">
+        <div class="roadmap-card-header">
+          <span class="roadmap-version">MVP</span>
+        </div>
+        <ul class="roadmap-features">
+          <li>Plate entry and storage</li>
+          <li>Duplicate detection</li>
+          <li>Edit plate number</li>
+        </ul>
+      </div>
+
+      <!-- v1.0 -->
+      <div class="roadmap-card">
+        <div class="roadmap-card-header">
+          <span class="roadmap-version">v1.0</span>
+        </div>
+        <ul class="roadmap-features">
+          <li>Date added to each plate</li>
+          <li>Auto-set to today on entry</li>
+          <li>Date manually editable</li>
+        </ul>
+      </div>
+
+      <!-- v1.1 -->
+      <div class="roadmap-card roadmap-card--current">
+        <div class="roadmap-card-header">
+          <span class="roadmap-version">v1.1</span>
+          <span class="roadmap-badge roadmap-badge--current">Current</span>
+        </div>
+        <ul class="roadmap-features">
+          <li>Settings screen</li>
+          <li>10 color themes</li>
+          <li>Car name &amp; photo on Home screen</li>
+        </ul>
+      </div>
+
+      <!-- v1.2 -->
+      <div class="roadmap-card">
+        <div class="roadmap-card-header">
+          <span class="roadmap-version">v1.2</span>
+          <span class="roadmap-badge roadmap-badge--planned">Planned</span>
+        </div>
+        <ul class="roadmap-features">
+          <li>Plates stored in the cloud</li>
+          <li>Accessible across family devices</li>
+        </ul>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ─── 07 · Technical footnote ─────────────────────────── -->
+<!-- ─── 07 · Closing ─────────────────────────── -->
+<section class="tech">
+  <div class="tech-closing">
+<div class="tech-closing-name">Lukas Holy</div>
+    <p class="tech-closing-descriptor">Designer &amp; vibe coder.</p>
+    <p class="tech-closing-date">Published June 2026</p>
+    <a class="tech-closing-link" href="https://www.linkedin.com/in/lholy/" target="_blank" rel="noopener">LinkedIn ↗</a>
+  </div>
+</section>
+
+</body>
+</html>
